@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Staff Attendance</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f2f2f2; }
+h1 { color: #333; }
+.container { background: white; padding: 20px; margin: 20px auto; width: 90%; max-width: 400px; border-radius: 10px; }
+button { padding: 10px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+.present { background: green; color: white; }
+.absent { background: red; color: white; }
+table { width: 100%; margin-top: 20px; }
+td, th { padding: 8px; border-bottom: 1px solid #ddd; }
+</style>
+</head>
+
+<body>
+
+<h1>Staff Attendance</h1>
+
+<div class="container">
+  <select id="staff">
+    <option>Staff 1</option>
+    <option>Staff 2</option>
+    <option>Staff 3</option>
+    <option>Staff 4</option>
+    <option>Staff 5</option>
+  </select>
+
+  <br><br>
+
+  <button class="present" onclick="mark('Present')">Present</button>
+  <button class="absent" onclick="mark('Absent')">Absent</button>
+
+  <table id="record">
+    <tr><th>Name</th><th>Status</th><th>Date</th></tr>
+  </table>
+</div>
+
+<script>
+function mark(status){
+  let name = document.getElementById("staff").value;
+  let date = new Date().toLocaleDateString();
+
+  let table = document.getElementById("record");
+  let row = table.insertRow();
+
+  row.insertCell(0).innerHTML = name;
+  row.insertCell(1).innerHTML = status;
+  row.insertCell(2).innerHTML = date;
+}
+</script>
+
+</body>
+</html>
